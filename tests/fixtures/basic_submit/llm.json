@@ -1,0 +1,26 @@
+[
+  {
+    "content": null,
+    "tool_calls": [
+      {
+        "call_id": "c1",
+        "name": "bash",
+        "arguments": {"command": "printf hi > hello.txt"}
+      }
+    ],
+    "finish_reason": "tool_calls",
+    "usage": null
+  },
+  {
+    "content": null,
+    "tool_calls": [
+      {
+        "call_id": "c2",
+        "name": "submit",
+        "arguments": {"answer": "done"}
+      }
+    ],
+    "finish_reason": "tool_calls",
+    "usage": null
+  }
+]

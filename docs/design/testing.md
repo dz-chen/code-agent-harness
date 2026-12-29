@@ -81,3 +81,33 @@ golden 数据 (`expected.json`) 由规格定义并经人工审阅生成或更新
 - EventLog 集成 (I): 顺序 append 无丢失无乱序; 已提交 `seq` 单调 (允许回滚间隙); 同 branch 多次 replay 结果一致; 任意合法祖先事件 fork 不污染源分支; fork 到合法完整 turn 边界成功, 非完整 turn 边界拒绝 (含同 turn 两个 tool_call 仅完成第一个); 同 turn 多 tool_call 均完成后 fork 成功; fork 分支导出含完整祖先前缀; 导出 JSONL 字段与 SQLite 查询结果一致; 事件写入与 head 更新事务原子化; stale BranchRef 抛 `ConcurrentAppendError`; 非法 parent / 跨 run parent 与 head / 非祖先 fork source / 未知 type / 重复 branch 名拒绝; migration 失败回滚与 schema 校验清单.
 - Loop 集成 (L): FakeLLM 跑通完整 trajectory; 多轮上下文正确传递, 工具结果进入下一轮消息; 一轮多工具调用不额外消耗 `max_steps`; 完整事件序列每步 `State.step_id` 与 design.md 2.1 示例一致; 四类停止条件与异常路径 (malformed_response / provider_error / rate_limited / llm_timeout / invalid_tool_order / duplicate_call_id / max_steps / no_tool_call) 各有用例; 整轮预校验 (重复 `call_id`, 孤立或重复 `tool_result`, 非法 `arguments`, submit 无对应 call, submit 非最后一个调用报 `invalid_tool_order`) 只落一个 error event 且无部分非法 tool_call 落盘; `content=None` 的 tool-only 响应; 终止事件后 `State.step_id` 与最终 `State` 表一致; 失败工具结果按 JSON 格式进入 provider message; 基础设施错误 (`EventLog.append` 失败) 抛 `InfrastructureError` 而非伪造 error event.
 - CLI 端到端 (C): 两个 run 同名 `main` branch; 按 README 一条命令冷启动跑通一次 run; 退出码与输出文件路径符合契约; 参数错误返回 2; failed run 仍导出 trajectory 且不创建 answer 文件; 成功 trajectory 含全部 Loop 事件且 CLI 导出使用 `state.branch`; `InfrastructureError` 时用最后已知 head 尽力导出并返回退出码 1.
+
+### 6.1 用例编号映射 (编码阶段回填)
+
+| 编号 | 覆盖内容 | 测试位置 |
+| --- | --- | --- |
+| U-001 | 公共契约类型, 异常默认码与导出白名单 | `tests/unit/test_protocol.py` |
+| U-002 | reducer fold/validate 各事件类型, payload 五类 schema, 非法顺序与终止态 | `tests/unit/test_reducer.py` |
+| U-003 | ContextBuilder neutral -> OpenAI chat 转换与非法结构 | `tests/unit/test_context.py` |
+| U-004 | ToolRegistry 注册, 分发, 参数校验, 工具异常隔离与五类错误码 | `tests/unit/test_tools.py` |
+| U-005 | submit 契约与 bash 执行, 截断, UTF-8 边界, 非零退出与超时 | `tests/unit/test_tools.py` |
+| U-006 | FakeLLM, 响应解析, 请求序列化, HTTP 状态码与超时映射 | `tests/unit/test_llm.py` |
+| U-007 | JSONL 固定字段序列化与非标准 JSON 拒绝, ignore_fields 路径规则 | `tests/unit/test_expected.py` |
+| U-008 | CLI 配置优先级与非法配置 | `tests/unit/test_config.py` |
+| I-001..I-004 | migration, schema 校验与回滚, replay 一致性, stale head, 事务原子性 | `tests/integration/test_eventlog.py` |
+| I-005..I-007 | fork 完整 turn 边界, 分支隔离, 非祖先拒绝, terminal 只读 fork | `tests/integration/test_eventlog.py` |
+| I-008 | 跨 run replay, 损坏 parent 与不支持事件版本拒绝 | `tests/integration/test_eventlog.py` |
+| I-009..I-013 | JSONL 导出, seq 单调, 1e4 规模, 缓存并发安全 | `tests/integration/test_eventlog.py` |
+| L-001..L-003 | 完整 trajectory, 多轮消息, 多工具调用, 工具失败后纠错 | `tests/integration/test_loop.py` |
+| L-004..L-007 | max_steps, no_tool_call, LLM 异常映射, 未知错误码归一, 脚本耗尽 | `tests/integration/test_loop.py` |
+| L-008..L-009 | 整轮预校验无部分落盘, 重复 call_id, submit 顺序, content=None | `tests/integration/test_loop.py` |
+| L-010..L-011 | 基础设施错误传播且不伪造 error event, InvalidEventError 包装 | `tests/integration/test_loop.py` |
+| C-001..C-003 | 成功 fixture, failed fixture, 多 run 共享 main branch 名 | `tests/e2e/test_cli.py` |
+| C-004..C-005 | 参数错误返回 2 且不建 run, OpenAI 缺 API key | `tests/e2e/test_cli.py` |
+| C-006..C-008 | InfrastructureError 导出当前 head, 导出失败, 脚本异常项 | `tests/e2e/test_cli.py` |
+| F-001 | provider 错误 / 429 / 超时 / malformed response | L-006, C-008 |
+| F-002 | 参数非法 (`invalid_arguments`) | U-004, `multi_tool_and_failure` |
+| F-003 | 命令非零退出 (`nonzero_exit`) | U-005, `multi_tool_and_failure` |
+| F-004 | bash 超时 (`tool_timeout`) | U-005, `timeout` |
+| F-005 | 工具实现异常 (`tool_exception`) | U-004 |
+| F-006 | 基础设施错误与导出失败 | L-010, C-006, C-007 |

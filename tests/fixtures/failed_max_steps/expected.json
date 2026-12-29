@@ -1,0 +1,18 @@
+{
+  "expected_events": [
+    "message",
+    "message",
+    "tool_call",
+    "tool_result",
+    "error"
+  ],
+  "final_status": "failed",
+  "final_answer": null,
+  "termination_code": "max_steps",
+  "tool_call_order": ["bash"],
+  "ignore_fields": ["seq", "event_id", "created_at", "duration", "bytes_count"],
+  "payload_assertions": [
+    {"event": 4, "path": "payload.code", "value": "max_steps"},
+    {"event": 4, "path": "payload.recoverable", "value": false}
+  ]
+}

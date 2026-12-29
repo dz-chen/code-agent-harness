@@ -1,0 +1,1 @@
+Handle a failing command and an invalid tool call, then submit.

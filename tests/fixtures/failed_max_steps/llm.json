@@ -1,0 +1,26 @@
+[
+  {
+    "content": null,
+    "tool_calls": [
+      {
+        "call_id": "b1",
+        "name": "bash",
+        "arguments": {"command": "true"}
+      }
+    ],
+    "finish_reason": "tool_calls",
+    "usage": null
+  },
+  {
+    "content": null,
+    "tool_calls": [
+      {
+        "call_id": "s1",
+        "name": "submit",
+        "arguments": {"answer": "never reached"}
+      }
+    ],
+    "finish_reason": "tool_calls",
+    "usage": null
+  }
+]

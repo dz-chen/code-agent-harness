@@ -1,0 +1,25 @@
+{
+  "expected_events": [
+    "message",
+    "message",
+    "tool_call",
+    "tool_result",
+    "tool_call",
+    "tool_result",
+    "tool_call",
+    "tool_result"
+  ],
+  "final_status": "succeeded",
+  "final_answer": "done",
+  "termination_code": null,
+  "tool_call_order": ["bash", "bash", "submit"],
+  "ignore_fields": ["seq", "event_id", "created_at", "duration", "bytes_count"],
+  "payload_assertions": [
+    {"event": 3, "path": "payload.ok", "value": false},
+    {"event": 3, "path": "payload.error_code", "value": "nonzero_exit"},
+    {"event": 3, "path": "payload.exit_code", "value": 2},
+    {"event": 5, "path": "payload.ok", "value": false},
+    {"event": 5, "path": "payload.error_code", "value": "invalid_arguments"},
+    {"event": 7, "path": "payload.output", "value": "done"}
+  ]
+}

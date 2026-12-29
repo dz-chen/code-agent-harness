@@ -1,0 +1,21 @@
+{
+  "expected_events": [
+    "message",
+    "message",
+    "tool_call",
+    "tool_result",
+    "tool_call",
+    "tool_result"
+  ],
+  "final_status": "succeeded",
+  "final_answer": "recovered from timeout",
+  "termination_code": null,
+  "tool_call_order": ["bash", "submit"],
+  "ignore_fields": ["seq", "event_id", "created_at", "duration", "bytes_count", "signal"],
+  "payload_assertions": [
+    {"event": 3, "path": "payload.ok", "value": false},
+    {"event": 3, "path": "payload.timed_out", "value": true},
+    {"event": 3, "path": "payload.error_code", "value": "tool_timeout"},
+    {"event": 3, "path": "payload.exit_code", "value": null}
+  ]
+}

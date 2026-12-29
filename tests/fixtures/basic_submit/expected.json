@@ -1,0 +1,21 @@
+{
+  "expected_events": [
+    "message",
+    "message",
+    "tool_call",
+    "tool_result",
+    "tool_call",
+    "tool_result"
+  ],
+  "final_status": "succeeded",
+  "final_answer": "done",
+  "termination_code": null,
+  "tool_call_order": ["bash", "submit"],
+  "ignore_fields": ["seq", "event_id", "created_at", "duration", "bytes_count"],
+  "payload_assertions": [
+    {"event": 3, "path": "payload.ok", "value": true},
+    {"event": 3, "path": "payload.exit_code", "value": 0},
+    {"event": 5, "path": "payload.ok", "value": true},
+    {"event": 5, "path": "payload.output", "value": "done"}
+  ]
+}

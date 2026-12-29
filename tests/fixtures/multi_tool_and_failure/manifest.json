@@ -1,0 +1,11 @@
+{
+  "schema_version": 1,
+  "provider": "fake",
+  "max_steps": 5,
+  "workspace": "workspace",
+  "expected_exit_code": 0,
+  "tool_timeout": 5.0,
+  "stdout_limit_bytes": 65536,
+  "stderr_limit_bytes": 16384,
+  "system_prompt": "You are a coding agent."
+}

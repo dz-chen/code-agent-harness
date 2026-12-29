@@ -1,0 +1,38 @@
+[
+  {
+    "content": null,
+    "tool_calls": [
+      {
+        "call_id": "b1",
+        "name": "bash",
+        "arguments": {"command": "printf bad >&2; exit 2"}
+      }
+    ],
+    "finish_reason": "tool_calls",
+    "usage": null
+  },
+  {
+    "content": null,
+    "tool_calls": [
+      {
+        "call_id": "b2",
+        "name": "bash",
+        "arguments": {}
+      }
+    ],
+    "finish_reason": "tool_calls",
+    "usage": null
+  },
+  {
+    "content": null,
+    "tool_calls": [
+      {
+        "call_id": "s1",
+        "name": "submit",
+        "arguments": {"answer": "done"}
+      }
+    ],
+    "finish_reason": "tool_calls",
+    "usage": null
+  }
+]

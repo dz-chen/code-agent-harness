@@ -54,7 +54,8 @@ code-agent-harness/
     - 全面使用类型标注; 内置泛型用 list / dict,不用 List / Dict.
     - 尽量捕获具体异常 `except ValueError`；避免 `except:`.
     - **命名清晰、统一，不缩写猜谜**:函数、变量 => `snake_case`; 类 => `PascalCase`; 常量:`UPPER_SNAKE_CASE`; 私有成员用单下划线 `_var`; 避免无意义名字 `a, b, tmp`.
-    - **使用类型注解**:
+    - **使用类型注解**;
+    - 单个代码文件正常情况不应超过500行,最大不能超过100行.
 
 2. 注释硬约束:
     - 代码注释保持最少,只在逻辑复杂处说明;
