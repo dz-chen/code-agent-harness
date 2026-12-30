@@ -304,6 +304,7 @@ def _append_tool_result(state: State, event: Event) -> None:
 
 def fold(state: State, event: Event) -> State:
     """按事件增量派生 State, 与 replay 共用同一条规则."""
+    # 修改 state.branch.head_event_id 为 event.event_id
     state.branch = replace(state.branch, head_event_id=event.event_id)
     advances = event.type in ("tool_call", "tool_result") or (
         event.type == "message" and event.payload.get("role") == "assistant"
@@ -347,7 +348,7 @@ def candidate_event(state: State, draft: EventDraft) -> Event:
 
 
 class StateReducerImpl:
-    """StateReducer 的唯一实现."""
+    """StateReducer 的唯一实现. StateReducer见 protocol.py """
 
     def fold(self, state: State, event: Event) -> State:
         """委托纯函数 fold."""

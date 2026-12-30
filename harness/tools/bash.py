@@ -16,6 +16,19 @@ from harness.protocol import JSONDict, ToolResult, ToolSchema
 class _StreamCapture:
     """后台读取单条输出流, 只保留截断边界内的字节."""
 
+    stream: IO[bytes]
+    """待读取的输出流."""
+    limit: int
+    """允许保留的最大字节数."""
+    data: bytearray
+    """截断边界内已读取的字节."""
+    total: int
+    """已读取的原始总字节数."""
+    truncated: bool
+    """读取期间是否发生截断."""
+    _thread: threading.Thread
+    """后台读取线程."""
+
     def __init__(self, stream: IO[bytes], limit: int) -> None:
         self.stream = stream
         self.limit = limit
@@ -71,6 +84,7 @@ class BashTool:
     """在 workspace_root 下执行 shell 命令的唯一动作工具."""
 
     name = "bash"
+    """工具名."""
     schema: ToolSchema = {
         "name": "bash",
         "type": "object",
@@ -78,6 +92,15 @@ class BashTool:
         "properties": {"command": {"type": "string"}},
         "description": "Run a shell command in the workspace.",
     }
+    """参数 JSON Schema 与工具说明."""
+    workspace_root: Path
+    """命令执行的工作目录."""
+    timeout: float
+    """命令超时秒数."""
+    stdout_limit_bytes: int
+    """stdout 截断字节上限."""
+    stderr_limit_bytes: int
+    """stderr 截断字节上限."""
 
     def __init__(
         self,

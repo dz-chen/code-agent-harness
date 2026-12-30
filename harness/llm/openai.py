@@ -93,6 +93,17 @@ def parse_chat_response(body: Any) -> LLMResponse:
 class OpenAICompatClient:
     """OpenAI chat completions 客户端, 只做 HTTP 序列化与响应映射."""
 
+    api_key: str
+    """Bearer 认证密钥."""
+    model: str
+    """请求使用的模型名."""
+    base_url: str
+    """接口基础地址, 自动去掉末尾斜杠."""
+    timeout: float
+    """请求超时秒数."""
+    _client: httpx.Client
+    """底层 HTTP 客户端."""
+
     def __init__(
         self,
         api_key: str,

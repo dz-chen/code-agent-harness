@@ -83,6 +83,17 @@ def _validate_response(response: Any, state: State) -> LLMResponse:
 class Loop:
     """L0 原生 tool use 主循环."""
 
+    log: EventLog
+    """事件存储与状态重放依赖."""
+    llm: LLMClient
+    """模型调用依赖."""
+    tools: ToolRegistry
+    """工具分发依赖."""
+    context: ContextBuilder
+    """消息格式转换依赖."""
+    reducer: StateReducer
+    """状态派生与校验依赖."""
+
     def __init__(
         self,
         log: EventLog,

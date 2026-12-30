@@ -94,6 +94,7 @@ golden 数据 (`expected.json`) 由规格定义并经人工审阅生成或更新
 | U-006 | FakeLLM, 响应解析, 请求序列化, HTTP 状态码与超时映射 | `tests/unit/test_llm.py` |
 | U-007 | JSONL 固定字段序列化与非标准 JSON 拒绝, ignore_fields 路径规则 | `tests/unit/test_expected.py` |
 | U-008 | CLI 配置优先级与非法配置 | `tests/unit/test_config.py` |
+| U-009 | 类与类成员 docstring 约束的 AST 门禁 | `tests/unit/test_docstrings.py` |
 | I-001..I-004 | migration, schema 校验与回滚, replay 一致性, stale head, 事务原子性 | `tests/integration/test_eventlog.py` |
 | I-005..I-007 | fork 完整 turn 边界, 分支隔离, 非祖先拒绝, terminal 只读 fork | `tests/integration/test_eventlog.py` |
 | I-008 | 跨 run replay, 损坏 parent 与不支持事件版本拒绝 | `tests/integration/test_eventlog.py` |

@@ -136,7 +136,13 @@ def _row_to_event(row: sqlite3.Row) -> Event:
 
 
 class SQLiteEventLog:
-    """SQLite 事件存储实现, 所有读写以 BranchRef 定位."""
+    """[重要] protocol中 EventLog 的实现(见protocl.py)  
+    SQLite 事件存储实现, 所有读写以 BranchRef 定位."""
+
+    db_path: Path
+    """SQLite 数据库文件路径."""
+    _state_cache: dict[tuple[str, str], tuple[str, State]]
+    """同一实例最近一次成功 append 的状态缓存, 仅作加速."""
 
     def __init__(self, db_path: Path) -> None:
         self.db_path = db_path
@@ -156,6 +162,14 @@ class SQLiteEventLog:
         return conn
 
     def _migrate(self, conn: sqlite3.Connection) -> None:
+        """初始化或校验数据库 schema.
+
+        先确认外键约束已开启: user_version 为 0 且无残留表时, 在单个事务内
+        建表建索引并设置 user_version=1, 失败则整体回滚; 为 1 时只校验完整性;
+        高于 1 或存在残留表时拒绝打开, 防止误用未知或半初始化的数据库.
+
+        注: 这里的 schema/migrate 与 protocol.py 中 契约的 schema/migrate 不是一回事. 前者是数据库的,后者是契约的
+        """
         enabled = conn.execute("PRAGMA foreign_keys").fetchone()[0]
         if enabled != 1:
             raise InvalidDatabaseError("failed to enable foreign_keys")
@@ -368,7 +382,7 @@ class SQLiteEventLog:
         return copied
 
     def append(self, branch: BranchRef, draft: EventDraft) -> tuple[Event, BranchRef]:
-        """单事务追加: 并发校验, 派生 State, 校验, 写事件, 推进 head."""
+        """[重要]单事务追加: 并发校验, 派生 State, 校验, 写事件, 推进 head."""
         if draft.type not in EVENT_TYPES:
             raise UnknownEventTypeError(f"unknown event type: {draft.type}")
         payload = self._copy_payload(draft.payload)
@@ -501,7 +515,7 @@ class SQLiteEventLog:
         )
 
     def fork(self, branch: BranchRef, source_event_id: str, new_branch_id: str) -> BranchRef:
-        """从完整 turn 边界创建新 branch, 不复制事件."""
+        """[重要] 从完整 turn 边界创建新 branch, 不复制事件."""
         self._validate_branch_id(new_branch_id)
         conn = self._connect()
         try:

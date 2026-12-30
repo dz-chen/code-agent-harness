@@ -326,6 +326,13 @@ def test_tool_only_response_has_no_assistant_message_event(tmp_path: Path) -> No
 class _FailingLog:
     """在指定事件类型 append 时抛错的 EventLog 包装, 用于故障注入."""
 
+    inner: SQLiteEventLog
+    """被包装的真实 EventLog."""
+    fail_type: str
+    """触发失败的 draft 事件类型."""
+    error: Exception
+    """失败时抛出的异常."""
+
     def __init__(self, inner: SQLiteEventLog, fail_type: str, error: Exception) -> None:
         self.inner = inner
         self.fail_type = fail_type

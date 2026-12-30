@@ -14,6 +14,13 @@ from harness.protocol import (
 class FakeLLM:
     """有序脚本驱动的 LLMClient, 脚本耗尽抛 ProviderError."""
 
+    script: list[LLMResponse | LLMError]
+    """按调用顺序消费的响应或异常脚本."""
+    calls: list[tuple[list[ProviderMessage], list[ToolSchema]]]
+    """每次 complete 收到的消息与工具 schema 记录."""
+    _index: int
+    """下一条待消费脚本项下标."""
+
     def __init__(self, script: list[LLMResponse | LLMError]) -> None:
         self.script = list(script)
         self._index = 0

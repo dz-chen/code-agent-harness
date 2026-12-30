@@ -9,6 +9,7 @@ class SubmitTool:
     """提交最终答案, 不产生外部副作用."""
 
     name = "submit"
+    """工具名."""
     schema: ToolSchema = {
         "name": "submit",
         "type": "object",
@@ -16,6 +17,7 @@ class SubmitTool:
         "properties": {"answer": {"type": "string"}},
         "description": "Submit the final answer and finish the task.",
     }
+    """参数 JSON Schema 与工具说明."""
 
     def __init__(self) -> None:
         pass

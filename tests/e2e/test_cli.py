@@ -204,6 +204,11 @@ def test_infrastructure_error_exports_last_head_and_returns_1(
     """C-006: InfrastructureError 时用最后已知 head 尽力导出并返回 1."""
 
     class _FailingLoop:
+        """CLI 基础设施错误测试替身."""
+
+        log: Any
+        """被注入的 EventLog."""
+
         def __init__(self, log: Any, *args: Any, **kwargs: Any) -> None:
             self.log = log
 

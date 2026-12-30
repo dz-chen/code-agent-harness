@@ -204,6 +204,7 @@ def _execute(config: RunConfig, task_text: str, llm: Any) -> int:
         _export_last(log, run_id, branch, output_path)
         return 1
     try:
+        # 执行 loop.run()!!!
         state = build_loop(log, config, llm).run(branch, max_steps=config.max_steps)
     except InfrastructureError as exc:
         typer.echo(f"infrastructure error: {exc}", err=True)

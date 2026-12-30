@@ -15,21 +15,29 @@ from harness.tools.submit import SubmitTool
 
 
 class _EchoTool:
+    """回显 text 参数的测试工具."""
+
     name = "echo"
+    """工具名."""
     schema: ToolSchema = {
         "type": "object",
         "required": ["text"],
         "properties": {"text": {"type": "string"}},
         "additionalProperties": False,
     }
+    """参数 JSON Schema."""
 
     def execute(self, arguments: JSONDict) -> ToolResult:
         return _result(output=str(arguments["text"]))
 
 
 class _BrokenTool:
+    """执行时主动抛异常的测试工具."""
+
     name = "broken"
+    """工具名."""
     schema: ToolSchema = {"type": "object", "properties": {}}
+    """参数 JSON Schema."""
 
     def execute(self, arguments: JSONDict) -> ToolResult:
         raise RuntimeError("boom")

@@ -26,17 +26,29 @@ class RunConfig:
     """一次 run 的全部配置."""
 
     max_steps: int
+    """LLM 调用轮数上限."""
     tool_timeout: float
+    """bash 工具超时秒数."""
     stdout_limit_bytes: int
+    """stdout 截断字节上限."""
     stderr_limit_bytes: int
+    """stderr 截断字节上限."""
     system_prompt: str
+    """写入事件流的 system prompt."""
     workspace: Path
+    """bash 工具工作目录."""
     db: Path
+    """SQLite 事件库路径."""
     output_dir: Path
+    """trajectory 与 answer 输出目录."""
     provider: str
+    """LLM provider 类型, fake 或 openai."""
     model: str
+    """模型名称."""
     base_url: str
+    """OpenAI 兼容接口基础地址."""
     fixture_dir: Path | None
+    """fixture 目录, 无则为 None."""
 
 
 def read_manifest(fixture_dir: Path | None) -> dict[str, Any]:

@@ -70,6 +70,17 @@ def _failure(code: str, message: str) -> ToolResult:
 class DefaultToolRegistry:
     """ToolRegistry 实现, 保证 dispatch 不抛异常."""
 
+    workspace_root: Path
+    """工具共享的工作目录."""
+    tool_timeout: float
+    """bash 工具超时秒数."""
+    stdout_limit_bytes: int
+    """stdout 截断字节上限."""
+    stderr_limit_bytes: int
+    """stderr 截断字节上限."""
+    _tools: dict[str, Tool]
+    """已注册工具按名称索引."""
+
     def __init__(
         self,
         workspace_root: Path,
