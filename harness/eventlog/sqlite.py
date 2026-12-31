@@ -168,7 +168,8 @@ class SQLiteEventLog:
         建表建索引并设置 user_version=1, 失败则整体回滚; 为 1 时只校验完整性;
         高于 1 或存在残留表时拒绝打开, 防止误用未知或半初始化的数据库.
 
-        注: 这里的 schema/migrate 与 protocol.py 中 契约的 schema/migrate 不是一回事. 前者是数据库的,后者是契约的
+        注: 这里的 schema/migrate 与 protocol.py 中契约的 schema/migrate 不是一回事.
+        前者是数据库的, 后者是契约的
         """
         enabled = conn.execute("PRAGMA foreign_keys").fetchone()[0]
         if enabled != 1:

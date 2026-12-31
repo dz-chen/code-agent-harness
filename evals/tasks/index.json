@@ -1,0 +1,96 @@
+{
+  "schema_version": 1,
+  "task_root": "tasks",
+  "tasks": [
+    {
+      "task_id": "pallets__flask-5014",
+      "subset": "candidate",
+      "requires_capabilities": [],
+      "status": "pending_verification",
+      "repo": "pallets/flask",
+      "difficulty": "<15 min fix",
+      "instance_id": "pallets__flask-5014",
+      "dataset_revision": "princeton-nlp/SWE-bench_Verified@test-00000-of-00001.parquet#sha256=a45b1fe4e2f0c8390b2b2938ac83e92ed5979000856808f3679c07812e9e6dcd"
+    },
+    {
+      "task_id": "psf__requests-1921",
+      "subset": "candidate",
+      "requires_capabilities": [],
+      "status": "pending_verification",
+      "repo": "psf/requests",
+      "difficulty": "<15 min fix",
+      "instance_id": "psf__requests-1921",
+      "dataset_revision": "princeton-nlp/SWE-bench_Verified@test-00000-of-00001.parquet#sha256=a45b1fe4e2f0c8390b2b2938ac83e92ed5979000856808f3679c07812e9e6dcd"
+    },
+    {
+      "task_id": "psf__requests-5414",
+      "subset": "candidate",
+      "requires_capabilities": [],
+      "status": "pending_verification",
+      "repo": "psf/requests",
+      "difficulty": "<15 min fix",
+      "instance_id": "psf__requests-5414",
+      "dataset_revision": "princeton-nlp/SWE-bench_Verified@test-00000-of-00001.parquet#sha256=a45b1fe4e2f0c8390b2b2938ac83e92ed5979000856808f3679c07812e9e6dcd"
+    },
+    {
+      "task_id": "pytest-dev__pytest-7521",
+      "subset": "candidate",
+      "requires_capabilities": [],
+      "status": "pending_verification",
+      "repo": "pytest-dev/pytest",
+      "difficulty": "<15 min fix",
+      "instance_id": "pytest-dev__pytest-7521",
+      "dataset_revision": "princeton-nlp/SWE-bench_Verified@test-00000-of-00001.parquet#sha256=a45b1fe4e2f0c8390b2b2938ac83e92ed5979000856808f3679c07812e9e6dcd"
+    },
+    {
+      "task_id": "pytest-dev__pytest-7982",
+      "subset": "candidate",
+      "requires_capabilities": [],
+      "status": "pending_verification",
+      "repo": "pytest-dev/pytest",
+      "difficulty": "<15 min fix",
+      "instance_id": "pytest-dev__pytest-7982",
+      "dataset_revision": "princeton-nlp/SWE-bench_Verified@test-00000-of-00001.parquet#sha256=a45b1fe4e2f0c8390b2b2938ac83e92ed5979000856808f3679c07812e9e6dcd"
+    },
+    {
+      "task_id": "sphinx-doc__sphinx-8269",
+      "subset": "candidate",
+      "requires_capabilities": [],
+      "status": "pending_verification",
+      "repo": "sphinx-doc/sphinx",
+      "difficulty": "<15 min fix",
+      "instance_id": "sphinx-doc__sphinx-8269",
+      "dataset_revision": "princeton-nlp/SWE-bench_Verified@test-00000-of-00001.parquet#sha256=a45b1fe4e2f0c8390b2b2938ac83e92ed5979000856808f3679c07812e9e6dcd"
+    },
+    {
+      "task_id": "sphinx-doc__sphinx-8459",
+      "subset": "candidate",
+      "requires_capabilities": [],
+      "status": "pending_verification",
+      "repo": "sphinx-doc/sphinx",
+      "difficulty": "<15 min fix",
+      "instance_id": "sphinx-doc__sphinx-8459",
+      "dataset_revision": "princeton-nlp/SWE-bench_Verified@test-00000-of-00001.parquet#sha256=a45b1fe4e2f0c8390b2b2938ac83e92ed5979000856808f3679c07812e9e6dcd"
+    },
+    {
+      "task_id": "sympy__sympy-12096",
+      "subset": "candidate",
+      "requires_capabilities": [],
+      "status": "pending_verification",
+      "repo": "sympy/sympy",
+      "difficulty": "<15 min fix",
+      "instance_id": "sympy__sympy-12096",
+      "dataset_revision": "princeton-nlp/SWE-bench_Verified@test-00000-of-00001.parquet#sha256=a45b1fe4e2f0c8390b2b2938ac83e92ed5979000856808f3679c07812e9e6dcd"
+    },
+    {
+      "task_id": "sympy__sympy-13757",
+      "subset": "candidate",
+      "requires_capabilities": [],
+      "status": "pending_verification",
+      "repo": "sympy/sympy",
+      "difficulty": "15 min - 1 hour",
+      "instance_id": "sympy__sympy-13757",
+      "dataset_revision": "princeton-nlp/SWE-bench_Verified@test-00000-of-00001.parquet#sha256=a45b1fe4e2f0c8390b2b2938ac83e92ed5979000856808f3679c07812e9e6dcd"
+    }
+  ]
+}

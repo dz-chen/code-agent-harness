@@ -35,16 +35,19 @@ code-agent-harness/
 │   └── cli/                  # 命令行入口
 ├── tests/                    # 单元测试
 ├── evals/                    # 评测方（驱动与判分）
-│   ├── tasks/                # 30–50 个任务集
+│   ├── tasks/                # 任务集: <instance-id>/ + index.json 统一任务索引
 │   ├── ablation/             # 8 组消融结果
 │   ├── verifier.py           # 自动验证器
 │   ├── runner.py             # 批量执行器
 │   ├── budget.py             # 成本与预算熔断
 │   ├── metrics.py            # 指标统计
-│   └── baseline.json         # 基线快照与回归检测
+│   └── baseline.json         # 基线跑分快照 (回归检测), 非任务分类清单
 └── docs/
     ├── design/               # 设计方案,架构决策
-    └── ...                   # ...
+    │   ├── design.md         # 架构与契约唯一真源
+    │   └── testing.md        # 测试细则
+    └── eval/                 # 评测设计
+        └── task-selection.md # 任务筛选规则与候选仓库清单
 ```
 
 ## 3. 硬约束
@@ -88,6 +91,6 @@ uv run mypy harness     # 类型检查
 
 ## 5. 文档与决策索引
 - 架构与方案: `docs/design/`, 其中`docs/design/design.md`是最新的文档, `docs/design/archived/*`是design.md已归档的历史版本
-- 评测设计:`docs/eval.md`(任务分布,避免基准饱和与数据泄漏)
+- 评测设计:`docs/eval/`,其中`docs/eval/task-selection.md`定义任务筛选规则与候选仓库清单
 - 分领域细则:`.agents/guides/`,可复用技能:`.agents/skills/`
 

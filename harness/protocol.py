@@ -32,8 +32,10 @@ class Event:
     schema_version说明:   
         表述的是 "事件契约的版本号",表示 这条事件记录的字段结构和语义遵循哪一版约定?
         例如当前第 1 版约定是:   
-        - 每条事件固定有 event_id, run_id, branch_id, seq, parent_id, step_id, schema_version, type, created_at, payload
-        - message, tool_call, tool_result, checkpoint, error 五类 payload 各有固定的必填字段, 类型和是否允许未知字段
+        - 每条事件固定有 event_id, run_id, branch_id, seq, parent_id,
+          step_id, schema_version, type, created_at, payload
+        - message, tool_call, tool_result, checkpoint, error 五类 payload
+          各有固定的必填字段, 类型和是否允许未知字段
         - tool_result 有哪些语义字段, 哪些字段不进入模型消息
         - State.step_id 如何推进, 什么事件可以接在什么事件之后
         如果以后:
@@ -41,7 +43,8 @@ class Event:
         - 字段类型或含义变化
         - 新增事件类型
         - 修改某类事件的校验规则
-        旧事件和新事件的解释方式就可能不同. 这时需要把 SCHEMA_VERSION 升到 2, 并为旧版本事件提供读取规则或 migration, 而不是悄悄改变第 1 版的含义
+        旧事件和新事件的解释方式就可能不同. 这时需要把 SCHEMA_VERSION 升到 2,
+        并为旧版本事件提供读取规则或 migration, 而不是悄悄改变第 1 版的含义
     """
 
     event_id: str
