@@ -1,8 +1,7 @@
 # 评测任务可行性抽样报告
 
 > 对应 `docs/eval/task-selection.md` 第 6 节步骤 1 (可行性抽样), 结论用于决定首批任务来源与门槛是否调整.
-> 数据来源: `princeton-nlp/SWE-bench` Verified 子集 (500 条, `data/test-00000-of-00001.parquet`), 抽样日期 2026-12-31.
-> 声明: 内容由 AI 辅助生成, 后经人工审核修改.
+> 数据来源: `princeton-nlp/SWE-bench` Verified 子集 (500 条, `data/test-00000-of-00001.parquet`), 抽样日期 2026-12-31; 补抽与环境实测日期 2027-01-01 至 2027-01-02 (全过程见 `docs/eval/env-verification.md`).
 
 ---
 
@@ -11,23 +10,26 @@
 - **全量**: Verified 共 500 条, 覆盖 12 个仓库; 目标 6 仓库命中 378 条.
 - **非沙箱 5 仓库** (`requests` / `flask` / `pytest` / `sympy` / `sphinx`): 147 条, 是首批候选来源池; 其中 123 条通过 H5, 再按每仓库上限选出 9 个落盘候选.
 - **`django`**: 231 条, 在当前筛选方案中标 `requires_capabilities=["sandbox"]`, 不纳入首批候选.
-- **核查口径**: H1/H2/H5 由元数据 (`FAIL_TO_PASS`, `base_commit`, `patch`) 判定; H3 (运行期离线), H4 (<2min), H6 (非 flaky) 需在目标环境实测. `difficulty` 仅是人工修复耗时标签, 不是测试执行耗时的有效代理, 因而不能用于判定 H4; 本报告不跑完整测试套件, H3/H4/H6 均保持未验证状态.
-- **抽样范围与候选清单的关系**: 本次抽样聚焦首批来源的 6 个仓库 (用于回答首批任务来源与门槛决策); `task-selection.md` §3 的候选仓库清单已扩至 Verified 全 12 仓, 新增 6 仓 (matplotlib / scikit-learn / astropy / xarray / pylint / seaborn) 的实例数与 H5 通过率见该表, 具体任务留待后续扩充阶段按需增量补抽, 不影响本报告结论与已落地的首批 9 个任务.
+- **核查口径**: H1/H2/H5 由元数据 (`FAIL_TO_PASS`, `base_commit`, `patch`) 判定; H3 (运行期离线), H4 (<2min), H6 (非 flaky) 需在目标环境实测. `difficulty` 仅是人工修复耗时标签, 不是测试执行耗时的有效代理, 因而不能用于判定 H4; 本报告不跑完整测试套件, H3/H4/H6 在抽样阶段不判定, 实测结果见 `docs/eval/env-verification.md` 第 3 节.
+- **抽样范围与候选清单的关系**: 本次抽样聚焦首批来源的 6 个仓库 (用于回答首批任务来源与门槛决策); `task-selection.md` §3 的候选仓库清单已扩至 Verified 全 12 仓, 新增 6 仓 (matplotlib / scikit-learn / astropy / xarray / pylint / seaborn) 的实例数与 H5 通过率见该表.
+- **实测淘汰与补抽**: 首轮实测淘汰 4 个, 补抽淘汰 1 个 (`psf__requests-6028`), 最终 9 个任务构成为 requests 1, flask 1, pytest 2, sphinx 2, sympy 2, xarray 1; 第 9 条由 xarray 补位 (`requests` 池 8 条仅 1 条达标, 纯 Python 依赖, 无需编译); 淘汰名单与逐条原因见 `docs/eval/env-verification.md` 第 4 节.
 
 ## 2. 逐门槛结果
 
-| 门槛 | 可判性 | 结果 |
+| 门槛 | 可判性 | 抽样阶段结果 |
 | --- | --- | --- |
-| H1 自动验证命令 | 元数据可判 | 500/500 均有非空 `FAIL_TO_PASS` 测试名单, 可派生候选验证命令; 命令能否在目标环境成功执行仍待实测 |
-| H2 base commit + gold patch | 元数据可判 | 500/500 均有 `base_commit` 与 `patch`; 这是源数据存在性检查, patch 能否应用及环境能否复现仍待实测 |
-| H3 运行期离线 | 需实测 | 未实测; SWE-bench 依赖安装期通常需联网, 符合 H3"安装期可联网"的边界, 运行期离线待 verifier 确认 |
-| H4 <2 分钟 | 未验证 | `difficulty` 描述人工修复耗时, 不能代理测试执行耗时; 精确耗时待在目标环境实测 |
+| H1 自动验证命令 | 元数据可判 | 500/500 均有非空 `FAIL_TO_PASS` 测试名单, 可派生候选验证命令 |
+| H2 base commit + gold patch | 元数据可判 | 500/500 均有 `base_commit` 与 `patch` |
+| H3 运行期离线 | 需实测 | 抽样阶段不判定; 实测见 `docs/eval/env-verification.md` 第 3 节 |
+| H4 <2 分钟 | 需实测 | 抽样阶段不判定; 实测见 `docs/eval/env-verification.md` 第 3 节 |
 | H5 单文件 <50 行 | 元数据可判 | 非沙箱 5 仓库 123/147 通过 (83.7%); 详见第 3 节放宽对照 |
-| H6 非 flaky | 需实测 | 未实测, 待 verifier 阶段确认 |
+| H6 非 flaky | 需实测 | 抽样阶段不判定; 实测见 `docs/eval/env-verification.md` 第 3 节 |
+
+注: 本表只记录抽样阶段的元数据判定; 最终 9 个任务的 H1/H2/H3/H4/H6 实测口径与逐任务结果见 `docs/eval/env-verification.md`.
 
 ## 3. H5 放宽对照 (单文件 <=1, 改动行数 < N)
 
-| N (行, 增删合计且单文件) | 非沙箱 5 仓库通过 | 目标 6 仓库通过 | 备注 |
+| N (行, 增删合计且单文件) | 非沙箱 5 仓库通过 | 目标 6 仓库通过 | 备注 (非沙箱 5 仓增量) |
 | --- | --- | --- | --- |
 | 50 | 123 | 321 | 当前 H5 |
 | 100 | 127 | 326 | +4 |
@@ -36,46 +38,35 @@
 
 **关键结论**: 放宽 H5 对全量元数据候选池几乎无增益 (50 -> 不限仅非沙箱 5 仓 123 -> 129, +6); 按每仓库最多 2 个的首批配额, 实际选取数仍为 9. **H5 不是当前候选池瓶颈, 无需放宽**.
 
-## 4. 首批候选池容量
+## 4. 候选池容量与最终落盘
 
-非沙箱 5 仓库共有 123 条通过 H5 的候选; 按"每仓库初始 <=2"限额, 实际首批最多选 9 条 (requests 2 + flask 1 + pytest 2 + sympy 2 + sphinx 2):
+非沙箱 5 仓库共有 123 条通过 H5 的候选; 按"每仓库初始 <=2"限额, 初始选出 9 条 (requests 2 + flask 1 + pytest 2 + sympy 2 + sphinx 2); 经实测淘汰与补抽后最终落盘 9 条, 其中第 9 条由 xarray 补位:
 
-| 仓库 | H5 通过 / 仓库总数 | 首批实际选取 (每仓库上限 2) |
-| --- | ---: | ---: |
-| requests | 8 / 8 | 2 |
-| flask | 1 / 1 | 1 |
-| pytest | 16 / 19 | 2 |
-| sympy | 63 / 75 | 2 |
-| sphinx | 35 / 44 | 2 |
-| **合计** | **123 / 147** | **9** |
+| 仓库 | H5 通过 / 仓库总数 | 初始选取 (每仓库上限 2) | 最终落盘 (实测后) |
+| --- | ---: | ---: | ---: |
+| requests | 8 / 8 | 2 | 1 |
+| flask | 1 / 1 | 1 | 1 |
+| pytest | 16 / 19 | 2 | 2 |
+| sympy | 63 / 75 | 2 | 2 |
+| sphinx | 35 / 44 | 2 | 2 |
+| xarray (扩容仓) | 17 / 22 | 0 | 1 |
+| **合计** | **140 / 169** | **9** | **9** |
 
-**关键结论**: H5 与仓库配额下可选出 9 个真实 Verified 候选 (达到 6-8 个规模目标); 但这只是元数据筛选结果, 不是全部硬门槛通过结论. H3/H4/H6 及执行安全前提仍须实测, 完成前不得称为正式基线.
+**关键结论**: H5 与仓库配额下初始可选出 9 个真实 Verified 候选; 实测中 requests 池仅 1 条满足全部门槛, 最终由 xarray 1 条补位, 仍保持 9 个任务. H3/H4/H6 已全部实测通过, 9 个任务均具备纳入持久基线的实测依据; 端到端 agent 评测仍待 `evals/runner.py` + `evals/verifier.py` 实现.
 
-已落盘候选 (按改动行数升序展示):
-
-| instance_id | 改动行数 | FAIL_TO_PASS 数 | difficulty |
-| --- | --- | --- | --- |
-| `pytest-dev__pytest-7521` | 1 | 2 | <15 min fix |
-| `sympy__sympy-13757` | 1 | 1 | 15 min - 1 hour |
-| `sphinx-doc__sphinx-8269` | 1 | 1 | <15 min fix |
-| `psf__requests-1921` | 2 | 6 | <15 min fix |
-| `psf__requests-5414` | 2 | 1 | <15 min fix |
-| `pytest-dev__pytest-7982` | 2 | 1 | <15 min fix |
-| `sympy__sympy-12096` | 2 | 1 | <15 min fix |
-| `sphinx-doc__sphinx-8459` | 2 | 1 | <15 min fix |
-| `pallets__flask-5014` | 3 | 1 | <15 min fix |
+最终落盘 9 个任务的完整字段见 `evals/tasks/index.json`; 逐任务实测结果与淘汰名单 (首轮 4 个, 补抽 1 个) 见 `docs/eval/env-verification.md` 第 3 / 4 节.
 
 ## 5. 发现与建议
 
-1. **候选来源可用**: H5 与每仓库配额筛选后有 9 个真实 Verified 候选, 足以进入下一阶段验证; H3/H4/H6 与安全前提未验证, 因此不能据此断言候选已满足首批全部准入条件.
+1. **候选来源可用**: 经过首轮实测淘汰与同 revision 补抽, 最终 9 个任务全部通过 H3/H4/H6; 9 个任务均为真实 Verified 实例.
 2. **H5 无需放宽**: 50 行到不限仅增加 6 条 (123 到 129), 保持 `<50 行` 有数据支持.
-3. **仓库配额已对齐**: `flask` 全集仅 1 条, 首批配额实际为 requests 2、flask 1、pytest 2、sympy 2、sphinx 2, 共 9 个; task-selection.md 已同步该顺序.
-4. **仍需环境验证**: H3/H4/H6 与无沙箱阶段的可信/隔离执行前提未验证; 未完成前候选不得运行 agent 评测或计入正式基线.
-5. **任务数据已落盘**: 9 个目录包含 `task.txt`、`manifest.json`、`source.json`; 端到端判定仍待 verifier 规范及 runner 实现.
+3. **仓库配额已对齐**: `flask` 全集仅 1 条; 初始配额为 requests 2, flask 1, pytest 2, sympy 2, sphinx 2; 实测后 requests 仅 1 条可用, 第 9 条由 xarray 补位, 最终构成为 requests 1, flask 1, pytest 2, sphinx 2, sympy 2, xarray 1; task-selection.md 已同步.
+4. **环境验证已完成**: 最终 9 个任务 H3 (严格离线), H4 (<2 分钟), H6 (5 次重复) 全部通过, 结果见 `docs/eval/env-verification.md`; 仍需 runner/verifier 实现与可信执行环境才能开展端到端 agent 评测.
+5. **任务数据已落盘**: 9 个目录包含 `task.txt`, `manifest.json`, `source.json`; 端到端判定仍待 verifier 规范及 runner 实现.
 
 ## 6. 落地状态
 
-**落地状态**: 元数据抽样与候选筛选已完成, 第 4 节列出的 9 个候选已建为任务目录, `task_id` = `instance_id` = 目录名, `requires_capabilities=[]`; 它们当前是**候选集**, 不是已验收的持久基线. `verify_command` 按 `FAIL_TO_PASS` 派生 (sympy 两条按 `test_patch` 补测试文件路径); `source.json` 原样保存 13 个源字段, 金标准补丁取自 `source.json["patch"]`, 不另存 `gold.patch`. H3/H4/H6、安全前提及数据集 revision 尚未完成验证/锁定; 全部通过后才可纳入持久基线. 端到端跑批待 `evals/runner.py` + `verifier.py` 实现.
+**落地状态**: 元数据抽样, 候选筛选, 补抽与环境实测均已完成. 最终 9 个任务已建为任务目录, `task_id` = `instance_id` = 目录名, `requires_capabilities=[]`, 全部通过 H3/H4/H6 并登记为 `subset=baseline`, `status=verified`. `verify_command` 按 `FAIL_TO_PASS` 派生 (sympy 两条按 `test_patch` 补测试文件路径); `source.json` 原样保存 13 个源字段, 金标准补丁取自 `source.json["patch"]`, 不另存 `gold.patch`; 数据集 revision 已锁定并记录在 `evals/tasks/index.json`. 淘汰与补抽记录见 `docs/eval/env-verification.md` 第 4 节; 端到端跑批待 `evals/runner.py` + `verifier.py` 实现.
 
 ## 7. 备注说明
 

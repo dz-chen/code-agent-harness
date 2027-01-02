@@ -52,21 +52,21 @@
 
 | 仓库 | Verified 实例 | H5<50 通过 | 前置能力 | 适合度 | 备注 |
 | --- | --- | --- | --- | --- | --- |
-| **requests** | 8 | 8 (100%) | 无 | 高 | 体量小, 单文件问题多, 依赖简单; 首批已取 |
-| **flask** | 1 | 1 (100%) | 无 | 高 | 仅 1 条; 首批已取 |
+| **requests** | 8 | 8 (100%) | 无 | 高 | 体量小, 单文件问题多, 依赖简单; 已取 1 条 |
+| **flask** | 1 | 1 (100%) | 无 | 高 | 仅 1 条; 已取 1 条 |
 | **scikit-learn** | 32 | 30 (93%) | 无 | 中 | 科学计算依赖较重, 需预置环境 |
 | **matplotlib** | 34 | 30 (88%) | 无 | 中 | 科学计算依赖较重, 需预置环境 |
 | **django** | 231 | 198 (85%) | 容器沙箱 | 低 | 最重, 依赖数据库, 沙箱就绪后解锁 |
-| **sympy** | 75 | 63 (84%) | 无 | 中 | 数学函数类信号清晰; 首批已取 |
-| **pytest** | 19 | 16 (84%) | 无 | 中 | 与评测工具同名易混淆; 首批已取 |
+| **sympy** | 75 | 63 (84%) | 无 | 中 | 数学函数类信号清晰; 已取 2 条 |
+| **pytest** | 19 | 16 (84%) | 无 | 中 | 与评测工具同名易混淆; 已取 2 条 |
 | **astropy** | 22 | 18 (81%) | 无 | 中 | 科学计算依赖较重, 需预置环境 |
-| **sphinx** | 44 | 35 (79%) | 无 | 中 | 注意 `.gitattributes` 编码问题; 首批已取 |
-| **xarray** | 22 | 17 (77%) | 无 | 中 | 科学计算依赖较重, 需预置环境 |
+| **sphinx** | 44 | 35 (79%) | 无 | 中 | 注意 `.gitattributes` 编码问题; 已取 2 条 |
+| **xarray** | 22 | 17 (77%) | 无 | 中 | 科学计算依赖较重, 需预置环境; 已取 1 条 |
 | **seaborn** | 2 | 1 (50%) | 无 | 低 | 样本极少, 统计意义弱 |
 | **pylint** | 10 | 4 (40%) | 无 | 低 | 多数补丁超出 H5 行数门槛 |
 | **合计** | 500 | 421 | - | - | - |
 
-**取数状态与建议顺序**: 已从 Verified 子集按每仓库初始 ≤2 选出 `requests` / `pytest` / `sympy` / `sphinx` 各 2 个、`flask` 1 个，共 9 个候选 (均为 `requires_capabilities=[]`, 见 `docs/eval/sampling-report.md`). 这表示候选已落盘, 不代表 H3/H4/H6 已通过; 纳入正式基线前仍须完成对应实测。后续扩充优先考虑 H5 通过率较高的 `scikit-learn` / `matplotlib` / `astropy` / `xarray` (需先备好科学计算依赖环境); `django` 标 `requires_capabilities=["sandbox"]` 待沙箱就绪; `seaborn` / `pylint` 因样本少或 H5 通过率低暂不优先.
+**取数状态与建议顺序**: 已从 Verified 子集完成抽样, 并经 H3/H4/H6 实测与同 revision 补抽, 最终落盘 9 个任务: `requests` 1 (`psf__requests-1142`), `flask` 1, `pytest` 2, `sphinx` 2, `sympy` 2, `xarray` 1 (`pydata__xarray-7233`), 均为 `requires_capabilities=[]` 且实测通过 (见 `docs/eval/sampling-report.md` 与 `docs/eval/env-verification.md`). `requests` 池 8 条实例中仅 1 条满足全部门槛 (其余依赖外部 `httpbin.org`, TARPIT 超时语义或源标识截断), 因此第 9 条由 H5 通过率较高且纯 Python 依赖的 `xarray` 补位. 后续扩充优先考虑 H5 通过率较高的 `scikit-learn` / `matplotlib` / `astropy` / `xarray` (需先备好科学计算依赖环境); `django` 标 `requires_capabilities=["sandbox"]` 待沙箱就绪; `seaborn` / `pylint` 因样本少或 H5 通过率低暂不优先.
 
 **取数来源**: 本文当前清单基于 `princeton-nlp/SWE-bench` Verified 子集 500 条实例 (数据文件与抽样日期见 `docs/eval/sampling-report.md`); 新增任务按锁定的数据集 revision 和来源实例筛选并记录, 不依赖浮动的默认分支. 原始筛选可按 `repo` 字段过滤后套用第 2 节规则; `load_dataset('princeton-nlp/SWE-bench', split='test')` 仅作加载示例, 不单独构成可复现版本标识.
 
@@ -86,7 +86,7 @@ evals/tasks/
 
 **溯源副本 `source.json`**: 原样保存数据集 instance 的全部 13 字段 (`repo`, `instance_id`, `base_commit`, `patch`, `test_patch`, `problem_statement`, `hints_text`, `created_at`, `version`, `FAIL_TO_PASS`, `PASS_TO_PASS`, `environment_setup_commit`, `difficulty`), 作为不可变溯源与环境信息 (如 `version` / `environment_setup_commit` 供 verifier 复现环境) 及金标准补丁 (`patch`, 供 verifier 对照) 的唯一来源; 与 `manifest.json` 的加工字段分离. `task.txt` 与 `manifest.json` 均由它派生, 不单独落 `gold.patch` 文件以避免重复存储.
 
-**可见性硬约束 (防泄漏)**: `source.json` 含 `patch` / `test_patch` / `hints_text` 等敏感字段, 属评测/verifier 侧专用, **永不进入 agent workspace 与模型上下文**; runner 须以文件白名单向 agent 暴露资源 (仅 `task.txt` 与工作区代码), 而非暴露整个任务目录. 本地执行时任务目录与 agent workspace 必须分离, verifier 从受控评测侧读取 `source.json`; 不得仅依赖“文件不在上下文”来防止 agent 通过 bash 读取。
+**可见性硬约束 (防泄漏)**: `source.json` 含 `patch` / `test_patch` / `hints_text` 等敏感字段, 属评测/verifier 侧专用, **永不进入 agent workspace 与模型上下文**; runner 须以文件白名单向 agent 暴露资源 (仅 `task.txt` 与工作区代码), 而非暴露整个任务目录. 本地执行时任务目录与 agent workspace 必须分离, verifier 从受控评测侧读取 `source.json`; 不得仅依赖"文件不在上下文"来防止 agent 通过 bash 读取.
 
 **验证载体**: 首批**统一只用 `manifest.json` 的 `verify_command`** 作为验证入口, 不另设 `verify.sh` 脚本载体. `verify_command` 是针对指定测试集的命令模板, verifier 分别传入 `fail_to_pass` 与 `pass_to_pass` 测试标识执行基线和修复后检查; 不应把大规模 `pass_to_pass` 列表整体拼成单条命令. 测试标识到命令参数的转义/映射规则由 verifier 规范定义. 命令只能在可信/隔离执行环境运行, 首批任务若无此环境则不得启动 agent 评测.
 
@@ -99,11 +99,11 @@ evals/tasks/
 | `repo` / `base_commit` | 来源仓库与基线提交 |
 | `requires_capabilities` | 前置能力标签列表, 如 `[]`, `["sandbox"]`; runner 据此过滤当前可跑子集 |
 | `verify_command` / `timeout_sec` | 自动验证命令与超时 |
-| `fail_to_pass` / `pass_to_pass` | 字符串数组, 元素为测试标识符; 首批原样取自 SWE-bench 源实例, 不得缺失 (判定依据, 属任务数据); 匹配与执行规则待 `verifier-spec.md` 定稿 |
+| `fail_to_pass` / `pass_to_pass` | 字符串数组, 元素为测试标识符; 首批原样取自 SWE-bench 源实例, 不得缺失 (判定依据, 属任务数据); 匹配与执行规则待 `docs/eval/verifier-spec.md` 定稿 |
 
-**判定依据与协议归属**: `fail_to_pass` / `pass_to_pass` 在 manifest 中原样保存源实例的字符串数组; verifier 规范负责把测试标识符映射为可执行测试并定义失败处理. 判定须在 agent 修改前后分别执行相关测试: `fail_to_pass` 应从失败变为通过, `pass_to_pass` 应前后均通过; 不能只凭一次执行或总退出码判定。若基线状态与名单预期不符, 应将任务标为环境/数据无效, 不计作 agent 失败。具体匹配、执行与原因码 (并与 `harness` 终止码体系对齐) 属**跨模块契约**, 后续写入 `docs/design/design.md` 或 `docs/eval/verifier-spec.md`; 指标与预算契约 (成功率、步数、token、`evals/budget.py` / `metrics.py` / `baseline.json`) 另见 (待写) `docs/eval/metrics.md`. 本文只固定任务数据和判定原则, 实现细节按契约变更流程补充.
+**判定依据与协议归属**: `fail_to_pass` / `pass_to_pass` 在 manifest 中原样保存源实例的字符串数组; verifier 规范负责把测试标识符映射为可执行测试并定义失败处理. 判定须在 agent 修改前后分别执行相关测试: `fail_to_pass` 应从失败变为通过, `pass_to_pass` 应前后均通过; 不能只凭一次执行或总退出码判定. 若基线状态与名单预期不符, 应将任务标为环境/数据无效, 不计作 agent 失败. 具体匹配, 执行与原因码 (并与 `harness` 终止码体系对齐) 属**跨模块契约**, 后续写入 `docs/design/design.md` 或 `docs/eval/verifier-spec.md`; 指标与预算契约 (成功率,步数,token,`evals/budget.py` / `metrics.py` / `baseline.json`) 另见 (待写) `docs/eval/metrics.md`. 本文只固定任务数据和判定原则, 实现细节按契约变更流程补充.
 
-首批每个候选已备齐 `task.txt` + `manifest.json` (含 `verify_command` 与测试名单) + `source.json` (含 `patch` 等原始字段, 供 verifier 对照与复现环境). **任务粒度**采用真实 SWE-bench Verified 实例; 抽样报告确认的是元数据候选可用性, H3/H4/H6 与执行安全前提仍待验证, 详见第 6 节.
+首批每个任务目录已备齐 `task.txt` + `manifest.json` (含 `verify_command` 与测试名单) + `source.json` (含 `patch` 等原始字段, 供 verifier 对照与复现环境). **任务粒度**采用真实 SWE-bench Verified 实例; 最终 9 个任务均已完成 H3/H4/H6 与环境/数据有效性实测并通过, 逐任务结果见 `docs/eval/env-verification.md`.
 
 ## 5. 分期扩展与任务库维护
 
@@ -116,15 +116,15 @@ evals/tasks/
 | 上下文/压缩就绪 | 长上下文 | `["sandbox","long_context"]` 长上下文任务 |
 | 每加一个可开关组件 | 对照实验 | 为该组件配一组消融对照, 而非一次铺开全部对照组 |
 
-**持久基线子集 vs 扩展集**: `requires_capabilities=[]` 仅表示能力门槛满足, 不自动代表任务已验收. 当前 9 个落盘任务仍是候选; 只有通过全部硬门槛与安全检查后, 才能纳入**持久基线子集**, 之后每个版本都在同一批基线上跑, 使跨期解决率可比. 后续解锁任务归入**扩展集**, 单独报告, 不与基线混算. 这样按能力解锁才不会破坏可对照性.
+**持久基线子集 vs 扩展集**: `requires_capabilities=[]` 仅表示能力门槛满足, 不自动代表任务已验收. 当前 9 个落盘任务均已通过全部硬门槛实测与数据有效性检查, 已纳入**持久基线子集** (`subset=baseline`, `status=verified`), 之后每个版本都在同一批基线上跑, 使跨期解决率可比. 后续解锁任务归入**扩展集**, 单独报告, 不与基线混算. 这样按能力解锁才不会破坏可对照性.
 
-**维护原则**: 稳定任务只增不改; 若出现 flaky, 环境漂移, base commit 失效等问题, 走**修订或剔除流程并留版本记录** (注明原因与影响的分期), 不把已知坏任务永久留在基线里污染指标.
+**维护原则**: 稳定任务只增不改; 若出现 flaky, 环境漂移, base commit 失效等问题, 走**修订或剔除流程并留版本记录** (注明原因与影响的分期), 不把已知坏任务永久留在基线里污染指标. 实测未通过的候选从 `evals/tasks/` 与索引移除, 并在 `docs/eval/env-verification.md` 留淘汰记录.
 
-**统一任务索引 `evals/tasks/index.json`**: 所有任务目录平铺于 `evals/tasks/<instance-id>/`, 路径不随分组变动; 类别与状态由单一索引文件统一登记, 不为每类单建 json. 每个条目含 `task_id`,`subset` (`candidate` / `baseline` / `extension`),`requires_capabilities`,`status` (`pending_verification` / `verified`),`repo`,`difficulty`,`instance_id`,`dataset_revision`. 新增 sandbox 或其他类别时, 只追加任务目录并在索引中新增条目 (填对应 `requires_capabilities`), 由 runner 按 `subset` 与 `requires_capabilities` 过滤跑哪一批; 基线清单即从索引筛 `subset=baseline` 得到. `evals/baseline.json` 另作基线跑分快照 (回归检测), 与任务分类无关.
+**统一任务索引 `evals/tasks/index.json`**: 所有任务目录平铺于 `evals/tasks/<instance-id>/`, 路径不随分组变动; 类别与状态由单一索引文件统一登记, 不为每类单建 json. 每个条目含 `task_id`,`subset` (`candidate` / `baseline` / `extension`),`requires_capabilities`,`status` (`pending_verification` / `verified`; 实测未通过的候选直接移除并在验证报告留淘汰记录, 不进入索引),`repo`,`difficulty`,`instance_id`,`dataset_revision`. 新增 sandbox 或其他类别时, 只追加任务目录并在索引中新增条目 (填对应 `requires_capabilities`), 由 runner 按 `subset` 与 `requires_capabilities` 过滤跑哪一批; 基线清单即从索引筛 `subset=baseline` 得到. `evals/baseline.json` 另作基线跑分快照 (回归检测), 与任务分类无关.
 
 ## 6. 执行步骤
 
-1. **可行性抽样 (已完成)**: 抽样范围、门槛统计与 H5 放宽对照见 `docs/eval/sampling-report.md`. H3/H4/H6 未实测, 故本步骤只确认候选池与数据可用性, 不代表候选已通过全部硬门槛.
-2. **候选落盘 (已完成)**: 按每仓库初始 ≤2 的规则建立 9 个候选任务目录, 保存 `task.txt`、`manifest.json` 与原始 `source.json`, 并在 `evals/tasks/index.json` 登记全部 9 条 (`subset=candidate`, `status=pending_verification`); `django` 等后续任务标记所需能力.
-3. **验证环境确认 (待完成)**: 锁定 SWE-bench 数据集 revision, 准备可信/隔离执行环境, 实测 H3/H4/H6; 未满足安全前提或门槛的候选不得执行或纳入正式基线.
-4. **形成正式任务清单 (待完成)**: 记录 id、仓库、难度、前置能力、验证命令、来源 instance_id、数据 revision 及各硬门槛实测状态; 只有全部门槛通过的任务才能标为持久基线.
+1. **可行性抽样 (已完成)**: 抽样范围,门槛统计与 H5 放宽对照见 `docs/eval/sampling-report.md`. 本步骤只确认候选池与数据可用性, H3/H4/H6 由步骤 3 实测确认.
+2. **候选落盘与补抽 (已完成)**: 按每仓库初始 ≤2 的规则建立初始 9 个候选任务目录, 保存 `task.txt`,`manifest.json` 与原始 `source.json`; 经步骤 3 实测淘汰后按同 revision 补抽并替换, 最终 9 个任务登记在 `evals/tasks/index.json` (`subset=baseline`, `status=verified`); 淘汰记录见 `docs/eval/env-verification.md`; `django` 等后续任务标记所需能力.
+3. **验证环境确认 (已完成)**: 数据集 revision 已随任务落盘锁定 (`evals/tasks/index.json` 的 `dataset_revision`); 候选已在本地 Python 3.9 环境与 `--network none` 离线容器实测 H3/H4/H6: 首轮淘汰 4 个, 补抽淘汰 1 个, 第 9 条由 `pydata__xarray-7233` 补位, 最终 9/9 通过 (淘汰名单与原因见 `docs/eval/env-verification.md` 第 4 节), 逐任务结果见 `docs/eval/env-verification.md`. 未满足安全前提或门槛的候选不得执行或纳入正式基线.
+4. **形成正式任务清单 (已完成)**: 最终 9 条任务已在 `evals/tasks/index.json` 登记 id, 仓库, 难度, 前置能力, 来源 instance_id 与数据 revision; 验证命令在各自 `manifest.json` 的 `verify_command`; 各硬门槛实测状态见 `docs/eval/env-verification.md`; 9 条全部标为持久基线 (`subset=baseline`, `status=verified`).

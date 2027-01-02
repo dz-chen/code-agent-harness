@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "task_id": "sphinx-doc__sphinx-7889",
+  "instance_id": "sphinx-doc__sphinx-7889",
+  "repo": "sphinx-doc/sphinx",
+  "base_commit": "ec9af606c6cfa515f946d74da9b51574f2f9b16f",
+  "requires_capabilities": [],
+  "verify_command": "pytest tests/test_ext_autodoc_mock.py::test_MockObject",
+  "timeout_sec": 120,
+  "fail_to_pass": [
+    "tests/test_ext_autodoc_mock.py::test_MockObject"
+  ],
+  "pass_to_pass": [
+    "tests/test_ext_autodoc_mock.py::test_MockModule",
+    "tests/test_ext_autodoc_mock.py::test_mock",
+    "tests/test_ext_autodoc_mock.py::test_mock_does_not_follow_upper_modules",
+    "tests/test_ext_autodoc_mock.py::test_abc_MockObject",
+    "tests/test_ext_autodoc_mock.py::test_mock_decorator"
+  ]
+}

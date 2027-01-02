@@ -47,7 +47,9 @@ code-agent-harness/
     │   ├── design.md         # 架构与契约唯一真源
     │   └── testing.md        # 测试细则
     └── eval/                 # 评测设计
-        └── task-selection.md # 任务筛选规则与候选仓库清单
+        ├── task-selection.md # 任务筛选规则与候选仓库清单
+        ├── sampling-report.md # 可行性抽样报告
+        └── env-verification.md # 任务验证环境实测报告
 ```
 
 ## 3. 硬约束
@@ -91,6 +93,6 @@ uv run mypy harness     # 类型检查
 
 ## 5. 文档与决策索引
 - 架构与方案: `docs/design/`, 其中`docs/design/design.md`是最新的文档, `docs/design/archived/*`是design.md已归档的历史版本
-- 评测设计:`docs/eval/`,其中`docs/eval/task-selection.md`定义任务筛选规则与候选仓库清单
+- 评测设计:`docs/eval/`,其中`docs/eval/task-selection.md`定义任务筛选规则与候选仓库清单,`docs/eval/sampling-report.md`与`docs/eval/env-verification.md`分别为步骤 1 / 步骤 3 的实测记录
 - 分领域细则:`.agents/guides/`,可复用技能:`.agents/skills/`
 
